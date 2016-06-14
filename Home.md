@@ -61,16 +61,16 @@ Response in Details:<br>
 First line example: HTTP/1.0 200 OK\r\n<br>
 Protocol is always HTTP/1.0.<br>
 The header "server" contains the server name and it should be webserver/1.0.<br><br><br>
-In order to construct the date, I use:<br><br><br>
+In order to construct the date, I use:<br>
  #define RFC1123FMT "%a, %d %b %Y %H:%M:%S GMT"<br>
  time_t now;<br>
  char timebuf[128];<br>
  now = time(NULL); <br>
  strftime(timebuf, sizeof(timebuf), RFC1123FMT, gmtime(&now));<br>
- //timebuf holds the correct format of the current time.<br>
+ //timebuf holds the correct format of the current time.<br><br>
 Location is the new location in case of header 302. In other words, the requested path + "/".
-Content type is the mime type of the response body. You can use the following function:<br>
-char *get_mime_type(char *name)<br>
+Content type is the mime type of the response body. I use the following function:<br>
+char *get_mime_type(char *name)
 {<br>
   char *ext = strrchr(name, '.');<br>
   if (!ext) return NULL;<br>
@@ -125,14 +125,14 @@ execution routine. dispatch should:<br>
 2. If destroy function has begun, don't accept new item to the queue<br>
 3. Add item to the queue<br><br><br>
  
-destroy_threadpool<br><br><br>
+destroy_threadpool<br>
 1. Set don’t_accept flag to 1<br>
 2. Wait for queue to become empty<br>
 3. Set shutdown flag to 1<br>
 4. Signal threads that wait on empty queue, so they can wake up, see shutdown flag
 and exit.<br>
 5. Join all threads<br>
-6. Free whatever you have to free.<br><br><br>
+6. Free whatever you have to free.<br><br>
 Program flow:<br>
 1. Server creates pool of threads, threads wait for jobs.<br>
 2. Server accept a new connection from a client (aka a new socket fd)<br>
@@ -141,5 +141,5 @@ parameter. dispatch will add work_t item to the queue.<br>
 4. When there will be an available thread, it will takes a job from the queue and run
 the negotiation function.<br>
 
-<br><br>
+wish you the best!
 
